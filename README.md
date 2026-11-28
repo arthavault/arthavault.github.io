@@ -1,4 +1,4 @@
-# ARTHAVAULT Website v2.0
+# ARTHAVAULT Website v2.1 (matches app v2.6.0)
 
 Static website (HTML/CSS/JS). No backend, no paid APIs. Hosted free on GitHub Pages: https://arthavault.github.io/
 
@@ -14,7 +14,7 @@ Static website (HTML/CSS/JS). No backend, no paid APIs. Hosted free on GitHub Pa
 - `sitemap.xml`, `robots.txt`
 
 ## Common changes
-- **APK link:** by default the latest entry in `versions.json` is used. To point to another official URL, set `apkUrlOverride` in `assets/config.js`.
+- **APK link:** by default the latest entry in `versions.json` is used. All Download buttons open `download.html`, where the user sees the install steps and the file.
 - **New version:** upload the APK to `downloads/`, then add an entry at the top of `versions.json` with `"status": "Latest"` and change the previous one to `"Old version"`.
 - **Screenshots:** replace files in `assets/shots/` (same names) or edit the `GAL` list at the bottom of `index.html`.
 - **Language:** English is in the HTML; Nepali text is in `assets/i18n.js` (keys match `data-i18n` attributes).
