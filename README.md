@@ -1,4 +1,4 @@
-# ARTHAVAULT Website v2.1 (matches app v2.6.0)
+# ARTHAVAULT Website v2.1 (matches app v2.7.0)
 
 Static website (HTML/CSS/JS). No backend, no paid APIs. Hosted free on GitHub Pages: https://arthavault.github.io/
 

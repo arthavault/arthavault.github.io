@@ -1,5 +1,17 @@
 [
   {
+    "version": "2.7.0",
+    "name": "Encrypted local data, stronger PIN, safer backup and sync",
+    "date": "2026-11-28",
+    "size": 2626202,
+    "notes": "Your records on the phone are now encrypted with a key kept in the Android Keystore; older data is moved automatically. PIN uses PBKDF2 with saved wrong-attempt lockouts. Date check rejects impossible dates such as 30 February. Backup restore keeps a recovery copy and has Undo last restore. Faster long transaction lists. Safer sync with retry, stricter cloud rules, and account deletion now always asks for the password. Updated Privacy Policy and Terms (v1.9). Installs over 2.4.0 and later (same signing key). Needs Android 7.0 or newer.",
+    "minAndroid": "Android 7.0 (API 24)",
+    "url": "downloads/ARTHAVAULT-v2.7.0.apk",
+    "sha256": "4241f563e93452e3e2fe33afe58329cd969c91682b92fbca9ab03cc2c4653087",
+    "signingKey": "new",
+    "status": "Latest"
+  },
+  {
     "version": "2.6.0",
     "name": "Optional account and cloud sync, ARVIO assistant, new design",
     "date": "2026-11-28",
@@ -9,7 +21,7 @@
     "url": "downloads/ARTHAVAULT-v2.6.0.apk",
     "sha256": "d5159cd67363983bb2a8f759c689a6be2655681cff34dad99f1f98acff9ae84c",
     "signingKey": "new",
-    "status": "Latest"
+    "status": "Old version"
   },
   {
     "version": "2.4.9",
