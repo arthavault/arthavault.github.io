@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "offers": [],
+  "notice": null,
+  "prices": null,
+  "payments": {
+    "enabled": false,
+    "providers": [
+      "khalti",
+      "esewa"
+    ],
+    "sandbox": true
+  },
+  "giftCodes": false,
+  "ads": {
+    "enabled": false,
+    "bannerUnitId": "ca-app-pub-4702297156465528/3083337529",
+    "tabs": [
+      "settings",
+      "about"
+    ]
+  }
+}
