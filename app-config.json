@@ -13,14 +13,19 @@
   },
   "giftCodes": false,
   "ads": {
-    "enabled": false,
-    "bannerUnitId": "",
+    "enabled": true,
+    "bannerUnitId": "ca-app-pub-4702297156465528/3083337529",
     "tabs": [
+      "home",
+      "rep",
       "settings",
       "about"
     ]
   },
   "support": {
     "whatsapp": "9779769220657"
+  },
+  "otp": {
+    "enabled": false
   }
 }
