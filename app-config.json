@@ -1,6 +1,22 @@
 {
   "v": 1,
-  "offers": [],
+  "offers": [
+    {
+      "id": "off50-1208",
+      "title": "50% OFF Today",
+      "text": "Special offer: half price on all Pro plans, today only.",
+      "badge": "50% OFF",
+      "start": "2026-12-08",
+      "end": "2026-12-08",
+      "prices": {
+        "month": 50,
+        "m3": 125,
+        "m6": 225,
+        "year": 400,
+        "life": 750
+      }
+    }
+  ],
   "notice": null,
   "prices": null,
   "payments": {
@@ -28,4 +44,3 @@
   "otp": {
     "enabled": false
   }
-}
