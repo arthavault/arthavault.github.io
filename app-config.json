@@ -43,5 +43,37 @@
   },
   "otp": {
     "enabled": false
+  },
+  "promos": [
+    {
+      "enabled": true,
+      "id": "promo-2",
+      "title": "Upgrade to ARTHAVAULT Pro",
+      "text": "No ads, 6 themes, savings goals, receipt scanner and more.",
+      "button": "Get Pro",
+      "action": "pro",
+      "tabs": [
+        "all"
+      ],
+      "days": 1
+    }
+  ],
+  "promos_sponsor_example_disabled": {
+    "enabled": false,
+    "id": "sp-1",
+    "sponsor": "Brand name",
+    "title": "Short headline",
+    "text": "One short line",
+    "button": "Open",
+    "action": "link",
+    "link": "https://brand.com/page",
+    "image": "sponsors/brand.png",
+    "start": "2027-01-01",
+    "end": "2027-01-31",
+    "tabs": [
+      "home",
+      "rep",
+      "settings"
+    ]
   }
 }
