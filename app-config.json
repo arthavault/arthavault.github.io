@@ -1,22 +1,6 @@
 {
   "v": 1,
-  "offers": [
-    {
-      "id": "off50-1208",
-      "title": "50% OFF Today",
-      "text": "Special offer: half price on all Pro plans, today only.",
-      "badge": "50% OFF",
-      "start": "2026-12-08",
-      "end": "2026-12-08",
-      "prices": {
-        "month": 50,
-        "m3": 125,
-        "m6": 225,
-        "year": 400,
-        "life": 750
-      }
-    }
-  ],
+  "offers": [],
   "notice": null,
   "prices": null,
   "payments": {
@@ -29,14 +13,9 @@
   },
   "giftCodes": false,
   "ads": {
-    "enabled": true,
-    "bannerUnitId": "ca-app-pub-4702297156465528/3083337529",
-    "tabs": [
-      "home",
-      "rep",
-      "settings",
-      "about"
-    ]
+    "enabled": false,
+    "bannerUnitId": "",
+    "tabs": []
   },
   "support": {
     "whatsapp": "9779769220657"
@@ -44,20 +23,12 @@
   "otp": {
     "enabled": false
   },
-  "promos": [
-    {
-      "enabled": true,
-      "id": "promo-2",
-      "title": "Upgrade to ARTHAVAULT Pro",
-      "text": "No ads, 6 themes, savings goals, receipt scanner and more.",
-      "button": "Get Pro",
-      "action": "pro",
-      "tabs": [
-        "all"
-      ],
-      "days": 1
-    }
-  ],
+  "promos": [],
+  "fullscreen": {
+    "enabled": true,
+    "everyMinutes": 30,
+    "link": "https://www.tiktok.com/@arthavault?_r=1&_t=ZS-9C3ak7nqx4W"
+  },
   "promos_sponsor_example_disabled": {
     "enabled": false,
     "id": "sp-1",
