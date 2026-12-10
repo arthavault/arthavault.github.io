@@ -31,16 +31,10 @@ lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.con
 D.addEventListener('keydown',function(e){if(!lb.open)return;if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
 var sx=null;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
 lb.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));sx=null});
-/* feedback form -> mailto */
-var f=$('#fbf');
-if(f){var m=$('#fm'),cc=$('#fc');m.addEventListener('input',function(){cc.textContent=m.value.length+' / 500'});
-f.addEventListener('submit',function(e){e.preventDefault();var msg=m.value.trim(),out=$('#fmsg');
-if(msg.length<10){out.textContent=T('ferr','Please write at least 10 characters.');m.focus();return}
-var t=$('#ft').value,n=$('#fn').value.trim(),v=$('#fv').value.trim();
-var sub='ARTHAVAULT '+t+(v?' (v'+v+')':'');
-var body=msg+'\n\n---\nType: '+t+(n?'\nName: '+n:'')+(v?'\nApp version: '+v:'')+'\nSent from the ARTHAVAULT website';
-location.href='mailto:'+(C.contactEmail||'contact.arthavault@gmail.com')+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);
-out.textContent=T('fok','Your email app should open. Press send there to deliver your message.')})}
+/* copy SHA-256 */
+var cp=$('#shacp');
+if(cp)cp.addEventListener('click',function(){var t=($('#shav')||{}).textContent||'';function ok(){var o=cp.textContent;cp.textContent='\u2713';setTimeout(function(){cp.textContent=o},1400)}
+try{navigator.clipboard.writeText(t).then(ok,function(){})}catch(e){var r=D.createRange();r.selectNodeContents($('#shav'));var s=getSelection();s.removeAllRanges();s.addRange(r)}});
 /* download wiring */
 function mb(n){return n?(n/1048576).toFixed(1)+' MB':''}
 fetch(C.versionsUrl||'versions.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
@@ -49,6 +43,6 @@ for(var i=0;i<list.length;i++){var s=(list[i].status||'').toLowerCase();if(s==='
 if(!L&&list.length)L=list[0];if(!L)return;
 var bits=[T('vl','Latest version')+': '+(L.version||L.name||'')];
 if(L.size)bits.push(typeof L.size==='number'?mb(L.size):L.size);else if(L.bytes)bits.push(mb(L.bytes));
-if(L.sha256)bits.push('SHA-256: '+L.sha256);
-$('#vinfo').textContent=bits.join(' · ')}).catch(function(){});
+
+var vi=$('#vinfo');if(vi)vi.textContent=bits.join(' · ')}).catch(function(){});
 })();

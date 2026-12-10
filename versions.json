@@ -1,5 +1,16 @@
 [
   {
+    "version": "3.5.0",
+    "name": "Pro membership, full-screen promotion, admin Users list, new tutorial video",
+    "date": "2026-12-10",
+    "notes": "Optional ARTHAVAULT Pro (1, 3, 6, 12 months or Lifetime): advanced analytics and charts, investment analytics, custom dashboard, six themes and ten app icons, financial calendar, smart budget alerts, loans and debts, advanced search, Excel and PDF reports and a receipt scanner. Choose a plan in Settings and send the ready WhatsApp message. Sign in with Google only. Savings goals. Simple Settings menu (Account, Preferences, Data, Help). Optional update emails. Back goes to the previous screen; press Back twice on Home to exit. The full-screen promotion for free accounts plays fully before it can be closed. New tutorial video in Settings > Help. Updated ARVIO assistant. Updated Privacy Policy and Terms (v3.0). Installs over 2.4.0 and later (same signing key). Needs Android 7.0 or newer.",
+    "minAndroid": "Android 7.0 (API 24)",
+    "url": "downloads/ARTHAVAULT-v3.5.0.apk",
+    "sha256": "d702509158fe77f54b707b97751e20e415c87467566a2da13a9c9975ad857591",
+    "signingKey": "new",
+    "status": "Latest"
+  },
+  {
     "version": "2.7.0",
     "name": "Encrypted local data, stronger PIN, safer backup and sync",
     "date": "2026-11-28",
@@ -9,14 +20,14 @@
     "url": "downloads/ARTHAVAULT-v2.7.0.apk",
     "sha256": "4241f563e93452e3e2fe33afe58329cd969c91682b92fbca9ab03cc2c4653087",
     "signingKey": "new",
-    "status": "Latest"
+    "status": "Old version"
   },
   {
     "version": "2.6.0",
     "name": "Optional account and cloud sync, ARVIO assistant, new design",
     "date": "2026-11-28",
     "size": 2618618,
-    "notes": "New black and gold design and logo. Optional sign-in (email, username or Google) with a cloud copy of your records to restore on a new phone; the app still works offline without an account. ARVIO assistant answers from your own records, builds reports and keeps chat history. Language button (Nepali / English), company-name suggestions for shares (no live prices), updated Privacy Policy and Terms (v1.8). Signed with the same key as 2.4.0 and later, so it installs over those. Needs Android 7.0 or newer. Google Play Protect may ask you to scan the app; tap Scan app.",
+    "notes": "New black and gold design and logo. Optional sign-in (email, username or Google) with a cloud copy of your records to restore on a new phone; the app still works offline without an account. ARVIO assistant answers from your own records, builds reports and keeps chat history. Language button (Nepali / English), company-name suggestions for shares (no live prices), updated Privacy Policy and Terms (v1.8). Signed with the same key as 2.4.0 and later, so it installs over those. Needs Android 7.0 or newer.",
     "minAndroid": "Android 7.0 (API 24)",
     "url": "downloads/ARTHAVAULT-v2.6.0.apk",
     "sha256": "d5159cd67363983bb2a8f759c689a6be2655681cff34dad99f1f98acff9ae84c",
@@ -28,7 +39,7 @@
     "name": "Standard Gradle build of 2.4.8",
     "date": "2026-11-21",
     "size": 1649495,
-    "notes": "Same features as 2.4.8, now compiled with the standard Android build tools (Gradle) instead of a repackaged build. Signed with the same key as 2.4.0 and later, so it installs over those. It cannot be installed over 2.3.0 or earlier: save a backup file first, uninstall the old app, install this one, then restore. Google Play Protect may ask you to scan the app; tap Scan app.",
+    "notes": "Same features as 2.4.8, now compiled with the standard Android build tools (Gradle) instead of a repackaged build. Signed with the same key as 2.4.0 and later, so it installs over those. It cannot be installed over 2.3.0 or earlier: save a backup file first, uninstall the old app, install this one, then restore.",
     "minAndroid": "Android 6.0 (API 23)",
     "url": "downloads/ARTHAVAULT-v2.4.9.apk",
     "sha256": "44d24e860fc40a3846e8f38bff1b309379cdc666d4d3c3995ee623454a1beccf",

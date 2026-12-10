@@ -125,3 +125,33 @@ body{overflow-x:hidden}
 /* fix: style.css fixes nav height at 60px, which let the open mobile menu spill over the page */
 nav.v2n .w.w2{height:auto;min-height:60px}
 @media(max-width:820px){nav.v2n{background:var(--bg)}nav.v2n .w.w2{padding-top:6px;padding-bottom:6px}.menu{background:var(--bg)!important;margin-top:6px}}
+
+/* ---- 3.5.0 additions ---- */
+.gs img,.hp img,.dlv img{aspect-ratio:468/1012;object-fit:cover;height:auto}
+.hp{aspect-ratio:auto}
+.hp img{width:100%;height:auto;display:block;border-radius:24px}
+.vchip{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:6px 14px 6px 10px;border-radius:999px;border:1px solid var(--gl);background:var(--glass);color:var(--gold);font-weight:700;font-size:14px;letter-spacing:.3px}
+.vchip .ic{width:17px;height:17px}
+.tut{position:relative;display:block;max-width:820px;margin:0 auto;border-radius:22px;overflow:hidden;text-decoration:none;color:#fff}
+.tut img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.tut .play{position:absolute;left:50%;top:50%;width:86px;height:86px;margin:-43px 0 0 -43px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.62);border:2px solid var(--gold);color:var(--gold);transition:transform .2s}
+.tut .play .ic{width:38px;height:38px;margin-left:4px}
+.tut:hover .play,.tut:focus-visible .play{transform:scale(1.08)}
+.tut .tcap{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 14px;background:linear-gradient(transparent,rgba(0,0,0,.78));font-weight:600;font-size:15px}
+.plist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.plist li{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--gl);border-radius:14px;background:var(--glass)}
+.plist .ic{width:20px;height:20px;color:var(--gold);flex:none}
+.prosteps{padding:22px}
+.prosteps h3{margin:0 0 12px;font-size:20px}
+.prosteps ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.prosteps li{display:flex;gap:12px;align-items:flex-start}
+.prosteps .sn{flex:none;width:30px;height:30px;font-size:15px}
+.vinfo{margin:14px 0 0;color:var(--mut);font-size:14px;word-break:break-all}
+.shabox{margin-top:14px;padding:12px 14px;border:1px solid var(--gl);border-radius:14px;background:var(--glass);display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.shabox b{flex:1 0 100%;font-size:14px}
+.shabox code{flex:1 1 260px;font-size:12.5px;word-break:break-all;color:var(--gold);user-select:all}
+.btn.sm{padding:8px 14px;font-size:14px}
+.prosteps ol.stl{display:grid;grid-template-columns:1fr!important;gap:12px}
+.prosteps ol.stl li{display:flex}
+.tut .play{left:auto;top:auto;right:22px;bottom:58px;width:70px;height:70px;margin:0}
+.tut .play .ic{width:30px;height:30px}
