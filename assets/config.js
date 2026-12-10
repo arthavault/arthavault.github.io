@@ -12,7 +12,7 @@ window.ARTHAVAULT_SITE = {
   downloadPage: "download.html",
   contactEmail: "contact.arthavault@gmail.com",
   social: {
-    facebook: "https://www.facebook.com/share/1FFiviWC2u/",
+    facebook: "https://www.facebook.com/share/18uKvpxSYs/",
     instagram: "https://www.instagram.com/arthavaultapp?obrf=MzZlbmM0NDNmdGJ3",
     tiktok: "https://www.tiktok.com/@arthavault?_r=1&_t=ZS-9BOHJL34FTY"
   }
