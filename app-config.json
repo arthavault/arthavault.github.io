@@ -29,7 +29,7 @@
   "promos": [],
   "fullscreen": {
     "enabled": true,
-    "everyMinutes": 30,
+    "everyMinutes": 5,
     "link": "https://www.tiktok.com/@arthavault?_r=1&_t=ZS-9C3ak7nqx4W"
   }
 }
