@@ -5,11 +5,14 @@
   "prices": null,
   "payments": {
     "enabled": false,
-    "providers": [
-      "khalti",
-      "esewa"
-    ],
+    "providers": ["khalti", "esewa"],
     "sandbox": true
+  },
+  "manualPay": {
+    "enabled": true,
+    "esewa": { "id": "9705288966", "name": "Sachin Paudel" },
+    "khalti": { "id": "9705288966", "name": "Sachin Paudel" },
+    "note": ""
   },
   "giftCodes": false,
   "ads": {
@@ -28,23 +31,5 @@
     "enabled": true,
     "everyMinutes": 30,
     "link": "https://www.tiktok.com/@arthavault?_r=1&_t=ZS-9C3ak7nqx4W"
-  },
-  "promos_sponsor_example_disabled": {
-    "enabled": false,
-    "id": "sp-1",
-    "sponsor": "Brand name",
-    "title": "Short headline",
-    "text": "One short line",
-    "button": "Open",
-    "action": "link",
-    "link": "https://brand.com/page",
-    "image": "sponsors/brand.png",
-    "start": "2027-01-01",
-    "end": "2027-01-31",
-    "tabs": [
-      "home",
-      "rep",
-      "settings"
-    ]
   }
 }
