@@ -5,8 +5,8 @@
     "date": "2026-12-10",
     "notes": "Optional ARTHAVAULT Pro (1, 3, 6, 12 months or Lifetime): advanced analytics and charts, investment analytics, custom dashboard, six themes and ten app icons, financial calendar, smart budget alerts, loans and debts, advanced search, Excel and PDF reports and a receipt scanner. Choose a plan in Settings and send the ready WhatsApp message. Sign in with Google only. Savings goals. Simple Settings menu (Account, Preferences, Data, Help). Optional update emails. Back goes to the previous screen; press Back twice on Home to exit. The full-screen promotion for free accounts plays fully before it can be closed. New tutorial video in Settings > Help. Updated ARVIO assistant. Updated Privacy Policy and Terms (v3.0). Installs over 2.4.0 and later (same signing key). Needs Android 7.0 or newer.",
     "minAndroid": "Android 7.0 (API 24)",
-    "url": "https://github.com/arthavault/arthavault.github.io/releases/download/v3.5.0/ARTHAVAULT-v3.5.0-59.apk",
-    "sha256": "2ccb70f4e7d9b4afeec2b9f1f5dd0bfb81292853f2a4c0733a3529c81749e21e",
+    "url": "https://github.com/arthavault/arthavault.github.io/releases/download/v3.5.0/ARTHAVAULT-v3.5.0-60.apk",
+    "sha256": "5a8b1cc8e4bb68a9264dca6012e699be741911c5131d5d28b1cc1d931a395551",
     "signingKey": "new",
     "status": "Latest"
   },
