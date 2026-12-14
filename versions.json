@@ -5,8 +5,8 @@
     "date": "2026-12-14",
     "notes": "Optional ARTHAVAULT Pro (1, 3, 6, 12 months or Lifetime): advanced analytics and charts, investment analytics, custom dashboard, six themes and ten app icons, financial calendar, smart budget alerts, loans and debts, advanced search, Excel and PDF reports and a receipt scanner. Choose a plan in Settings, pay with eSewa or Khalti and send your request. Sign in with Google only. Savings goals. Simple Settings menu (Account, Preferences, Data, Help). Optional update emails. Back goes to the previous screen; press Back twice on Home to exit. The full-screen promotion for free accounts plays fully before it can be closed. New tutorial video in Settings > Help. Updated ARVIO assistant. Live share prices with NEPSE market open and closed status on the Investments page (a free public data file; prices can be late or wrong, and you can turn it off in Settings). ARVIO starts a new chat each time you open the app. Updated Privacy Policy and Terms (v3.2). Installs over 2.4.0 and later (same signing key). Needs Android 7.0 or newer.",
     "minAndroid": "Android 7.0 (API 24)",
-    "url": "https://github.com/arthavault/arthavault.github.io/releases/download/v3.5.0/ARTHAVAULT-v3.5.0-67.apk",
-    "sha256": "4599e704b68cd8d63d73438675c07113aa4e6d164834467d9d410cfc151e5152",
+    "url": "https://github.com/arthavault/arthavault.github.io/releases/download/v3.5.0/ARTHAVAULT-v3.5.0-68.apk",
+    "sha256": "3409a87a47a2d1d759c368d1a2dfc24179936207ab4131e6467443d4ff2235f0",
     "signingKey": "new",
     "status": "Latest"
   },
