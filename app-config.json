@@ -5,17 +5,14 @@
   "prices": null,
   "payments": {
     "enabled": false,
-    "providers": [
-      "khalti",
-      "esewa"
-    ],
+    "providers": ["khalti", "esewa"],
     "sandbox": true
   },
   "giftCodes": false,
   "ads": {
-    "enabled": false,
-    "bannerUnitId": "",
-    "tabs": []
+    "enabled": true,
+    "bannerUnitId": "ca-app-pub-4702297156465528/XXXXXXXXXX",
+    "tabs": ["settings", "about"]
   },
   "support": {
     "whatsapp": "9779769220657"
@@ -24,11 +21,6 @@
     "enabled": false
   },
   "promos": [],
-  "fullscreen": {
-    "enabled": true,
-    "everyMinutes": 30,
-    "link": "https://www.tiktok.com/@arthavault?_r=1&_t=ZS-9C3ak7nqx4W"
-  },
   "promos_sponsor_example_disabled": {
     "enabled": false,
     "id": "sp-1",
@@ -41,10 +33,6 @@
     "image": "sponsors/brand.png",
     "start": "2027-01-01",
     "end": "2027-01-31",
-    "tabs": [
-      "home",
-      "rep",
-      "settings"
-    ]
+    "tabs": ["home", "rep", "settings"]
   }
 }
