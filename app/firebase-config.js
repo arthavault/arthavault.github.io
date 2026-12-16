@@ -7,5 +7,7 @@ window.AV_FIREBASE = {
   projectId: "arthavaultapp",
   storageBucket: "arthavaultapp.firebasestorage.app",
   messagingSenderId: "1042110364444",
-  appId: "1:1042110364444:web:0c580f6be7fa461172d8d9"
+  appId: "1:1042110364444:web:0c580f6be7fa461172d8d9",
+  /* Set apple: true only after Apple is switched on in Firebase (needs an Apple Developer account). Until then the Apple button stays hidden. */
+  apple: false
 };

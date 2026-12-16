@@ -38,18 +38,22 @@
     return 'unknown';
   }
 
-  function loadScript(src) {
-    return new Promise(function (res, rej) {
-      var s = document.createElement('script'); s.src = src; s.async = true;
-      s.onload = res; s.onerror = function () { rej(new Error('network')); };
-      document.head.appendChild(s);
-    });
+  /* All files download at the same time; async=false keeps them running in the written order (app before auth and firestore). */
+  function loadScripts(list) {
+    return Promise.all(list.map(function (src) {
+      return new Promise(function (res, rej) {
+        var s = document.createElement('script'); s.src = src; s.async = false;
+        s.onload = res; s.onerror = function () { rej(new Error('network')); };
+        document.head.appendChild(s);
+      });
+    }));
   }
+  function loadScript(src) { return loadScripts([src]); }
   function stateOf(u) {
     if (!u) return { 'in': false };
     var email = u.email || '', prov = (u.providerData || []).map(function (p) { return p.providerId; });
     var mine = email.slice(-('@' + DOMAIN).length) === '@' + DOMAIN;
-    return { 'in': true, uid: u.uid, email: mine ? '' : email, username: mine ? email.split('@')[0] : '', name: u.displayName || '', verified: !!u.emailVerified, provider: prov.indexOf('google.com') >= 0 ? 'google' : 'password' };
+    return { 'in': true, uid: u.uid, email: mine ? '' : email, username: mine ? email.split('@')[0] : '', name: u.displayName || '', verified: !!u.emailVerified, provider: prov.indexOf('google.com') >= 0 ? 'google' : (prov.indexOf('apple.com') >= 0 ? 'apple' : 'password') };
   }
   function setState(next, quietIfSame) {
     var same = JSON.stringify(S) === JSON.stringify(next);
@@ -62,9 +66,7 @@
     if (initP) return initP;
     initP = (function () {
       var have = window.firebase && window.firebase.auth && window.firebase.firestore;
-      return (have ? Promise.resolve() : loadScript(SDK + 'firebase-app-compat.js')
-        .then(function () { return loadScript(SDK + 'firebase-auth-compat.js'); })
-        .then(function () { return loadScript(SDK + 'firebase-firestore-compat.js'); }))
+      return (have ? Promise.resolve() : loadScripts([SDK + 'firebase-app-compat.js', SDK + 'firebase-auth-compat.js', SDK + 'firebase-firestore-compat.js']))
         .then(function () {
           fb = window.firebase;
           if (!fb.apps.length) fb.initializeApp(CFG);
@@ -122,6 +124,16 @@
       }).then(function (r) {
         var u = r && r.user;
         if (!u || !u.emailVerified || !u.email) { return auth.signOut().then(function () { emit(ev('auth', false, 'unverified')); }); }
+        setState(stateOf(u)); emit(ev('auth', true));
+      }).catch(function (e) { emit(ev('auth', false, code(e))); });
+    },
+    cloudApple: function () {
+      init().then(function () {
+        var p = new fb.auth.OAuthProvider('apple.com'); p.addScope('email'); p.addScope('name');
+        return auth.signInWithPopup(p);
+      }).then(function (r) {
+        var u = r && r.user;
+        if (!u || !u.email) { return auth.signOut().then(function () { emit(ev('auth', false, 'unverified')); }); }
         setState(stateOf(u)); emit(ev('auth', true));
       }).catch(function (e) { emit(ev('auth', false, code(e))); });
     },
@@ -347,4 +359,10 @@
   window.AndroidBridge = api;
   window.__AVWEB = true;
   if (S['in']) { /* signed in before: restore the session and check it in the background */ setTimeout(function () { init(); }, 0); }
+  else {
+    /* Not signed in: fetch the sign-in files quietly once the page is idle, so tapping Continue is quick. The service worker keeps them afterwards. */
+    var warm = function () { try { [SDK + 'firebase-app-compat.js', SDK + 'firebase-auth-compat.js', SDK + 'firebase-firestore-compat.js'].forEach(function (u) { var l = document.createElement('link'); l.rel = 'prefetch'; l.as = 'script'; l.href = u; document.head.appendChild(l); }); } catch (e) {} };
+    var go = function () { (window.requestIdleCallback || function (f) { setTimeout(f, 1500); })(warm); };
+    if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+  }
 })();
