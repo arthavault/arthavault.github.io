@@ -1,21 +1,22 @@
 name: Update NEPSE prices
 on:
   schedule:
+    # Backup start only. The run chains itself every ~10 minutes during market hours (see last step),
+    # because GitHub often delays or drops scheduled runs on small repositories.
     # NEPSE trades Sunday to Thursday, 11:00 AM-3:00 PM in Nepal (UTC+5:45).
-    # GitHub often delays or drops runs that start exactly on :00 or :30, so odd minutes are used.
-    # 05:07-09:57 UTC = 10:52 AM-3:42 PM Nepal. The 10:xx UTC runs save the closing price.
-    - cron: '7,17,27,37,47,57 5-9 * * 0-4'
-    - cron: '7,22,37 10 * * 0-4'
+    - cron: '7,37 5-9 * * 0-4'
+    - cron: '7 10 * * 0-4'
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: prices
   cancel-in-progress: false
 jobs:
   prices:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 14
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -37,3 +38,16 @@ jobs:
             sleep 5
           done
           echo "push failed"; exit 1
+      - name: Start the next run in about 10 minutes (market hours only)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          H=$(date -u +%H); D=$(date -u +%w)
+          H=$((10#$H))
+          if [ "$D" -le 4 ] && [ "$H" -ge 5 ] && [ "$H" -le 9 ]; then
+            sleep 540
+            gh workflow run prices.yml --ref main
+          else
+            echo "outside market hours; chain stops"
+          fi
