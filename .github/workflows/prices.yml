@@ -21,7 +21,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-          cache: pip
       - name: Install NEPSE client
         run: pip install git+https://github.com/basic-bgnr/NepseUnofficialApi
       - name: Fetch prices
@@ -38,4 +37,3 @@ jobs:
             sleep 5
           done
           echo "push failed"; exit 1
-          
