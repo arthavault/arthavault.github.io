@@ -1,10 +1,11 @@
 name: Update NEPSE prices
 on:
   schedule:
-    # One short run every 10 minutes while the market is open and after it closes (UTC; Nepal = UTC+5:45).
-    # 05:00-09:50 UTC = 10:45 AM-3:35 PM in Nepal. The later runs make sure the closing price is saved.
-    - cron: '*/10 5-9 * * 1-5'
-    - cron: '0,15,30 10 * * 1-5'
+    # NEPSE trades Sunday to Thursday, 11:00 AM-3:00 PM in Nepal (UTC+5:45).
+    # GitHub often delays or drops runs that start exactly on :00 or :30, so odd minutes are used.
+    # 05:07-09:57 UTC = 10:52 AM-3:42 PM Nepal. The 10:xx UTC runs save the closing price.
+    - cron: '7,17,27,37,47,57 5-9 * * 0-4'
+    - cron: '7,22,37 10 * * 0-4'
   workflow_dispatch:
 permissions:
   contents: write
