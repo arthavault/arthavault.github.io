@@ -1,17 +1,10 @@
 name: Update NEPSE prices
 on:
   schedule:
-    # Several start times, because GitHub often delays or skips a single scheduled start.
-    # Only one session runs at a time (see concurrency). Times are UTC (Nepal = UTC+5:45).
-    - cron: '7 5 * * 1-5'
-    - cron: '37 5 * * 1-5'
-    - cron: '7 6 * * 1-5'
-    - cron: '37 6 * * 1-5'
-    - cron: '7 7 * * 1-5'
-    - cron: '37 7 * * 1-5'
-    - cron: '7 8 * * 1-5'
-    - cron: '37 8 * * 1-5'
-    - cron: '7 9 * * 1-5'
+    # One short run every 10 minutes while the market is open and after it closes (UTC; Nepal = UTC+5:45).
+    # 05:00-09:50 UTC = 10:45 AM-3:35 PM in Nepal. The later runs make sure the closing price is saved.
+    - cron: '*/10 5-9 * * 1-5'
+    - cron: '0,15,30 10 * * 1-5'
   workflow_dispatch:
 permissions:
   contents: write
@@ -21,27 +14,27 @@ concurrency:
 jobs:
   prices:
     runs-on: ubuntu-latest
-    timeout-minutes: 345
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+          cache: pip
       - name: Install NEPSE client
         run: pip install git+https://github.com/basic-bgnr/NepseUnofficialApi
-      - name: Update every 10 minutes until the market has closed
+      - name: Fetch prices
+        run: python scripts/fetch_prices.py
+      - name: Save prices.json
         run: |
           git config user.name "arthavault-bot"
           git config user.email "bot@users.noreply.github.com"
-          END=$(date -u -d 'today 10:20' +%s)
-          while [ "$(date -u +%s)" -lt "$END" ]; do
-            python scripts/fetch_prices.py || echo "fetch failed, will try again"
-            git add prices.json
-            if ! git diff --cached --quiet; then
-              git commit -q -m "Update prices"
-              git pull --rebase -q || true
-              git push -q || echo "push failed, will try again"
-            fi
-            sleep 600
+          git add prices.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -q -m "Update prices"
+          for i in 1 2 3; do
+            git pull --rebase -q && git push -q && exit 0
+            sleep 5
           done
+          echo "push failed"; exit 1
           
