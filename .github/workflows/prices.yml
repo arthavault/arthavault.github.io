@@ -3,9 +3,9 @@ on:
   schedule:
     # Backup start only. The run chains itself every ~10 minutes during market hours (see last step),
     # because GitHub often delays or drops scheduled runs on small repositories.
-    # NEPSE trades Sunday to Thursday, 11:00 AM-3:00 PM in Nepal (UTC+5:45).
-    - cron: '7,37 5-9 * * 0-4'
-    - cron: '7 10 * * 0-4'
+    # NEPSE trades Monday to Friday (since 2026), 11:00 AM-3:00 PM in Nepal (UTC+5:45).
+    - cron: '7,37 5-9 * * 1-5'
+    - cron: '7 10 * * 1-5'
   workflow_dispatch:
 permissions:
   contents: write
@@ -45,7 +45,7 @@ jobs:
         run: |
           H=$(date -u +%H); D=$(date -u +%w)
           H=$((10#$H))
-          if [ "$D" -le 4 ] && [ "$H" -ge 5 ] && [ "$H" -le 9 ]; then
+          if [ "$D" -ge 1 ] && [ "$D" -le 5 ] && [ "$H" -ge 5 ] && [ "$H" -le 9 ]; then
             sleep 540
             gh workflow run prices.yml --ref main
           else
