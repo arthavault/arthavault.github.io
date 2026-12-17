@@ -1,0 +1,1 @@
+Poppins, Copyright (c) Indian Type Foundry. Licensed under the SIL Open Font License 1.1 (https://openfontlicense.org). Subsetted to Latin and Devanagari and served from this site, so no outside font service is used.
