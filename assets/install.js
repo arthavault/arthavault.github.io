@@ -14,6 +14,6 @@ dlg.addEventListener('click',function(e){if(e.target===dlg)close()});
 /* mark the card that fits this device */
 var ua=navigator.userAgent||'',os='';
 try{var ipad=/Macintosh/.test(ua)&&navigator.maxTouchPoints>1;
- if(/Android/i.test(ua))os='android';else if(/iPhone|iPad|iPod/i.test(ua)||ipad)os='ios';else if(/Windows|Macintosh|Linux|CrOS/i.test(ua))os='windows'}catch(e){}
+ if(/Android/i.test(ua))os='android';else if(/iPhone|iPad|iPod/i.test(ua)||ipad||/Macintosh/.test(ua))os='ios';else if(/Windows/i.test(ua))os='windows';else if(/Linux|X11|CrOS/i.test(ua))os='linux'}catch(e){}
 if(os){var c=$('.pc[data-os="'+os+'"]');if(c){c.classList.add('isrec');var r=$('.rec',c);if(r)r.hidden=false}}
 })();

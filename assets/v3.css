@@ -200,3 +200,10 @@ h1,h2,h3,h4{font-family:var(--ff);font-weight:700;letter-spacing:-.012em}
 .avl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 0;font-size:.88rem;color:var(--mut)}
 .avl b{padding:5px 12px;border:1px solid var(--line);border-radius:99px;background:var(--glass);color:var(--ink);font-weight:600;font-size:.82rem}
 @media(max-width:640px){.avl{margin-top:12px;gap:6px}.avl b{padding:4px 10px}}
+
+/* four platform cards */
+.plats{grid-template-columns:repeat(4,1fr)}
+.pc .pd{font-size:.86rem}
+@media(max-width:1100px){.plats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.plats{grid-template-columns:1fr;gap:12px}.pc .pd{font-size:.82rem}}
+.tabs{flex-wrap:wrap}
