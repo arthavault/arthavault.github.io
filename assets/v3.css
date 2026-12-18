@@ -195,3 +195,8 @@ h1,h2,h3,h4{font-family:var(--ff);font-weight:700;letter-spacing:-.012em}
   nav.top .brand img{width:30px;height:30px}
 }
 @media(max-width:380px){nav.top a.l:first-of-type{display:none}}
+
+/* "Available for" line under the main buttons */
+.avl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 0;font-size:.88rem;color:var(--mut)}
+.avl b{padding:5px 12px;border:1px solid var(--line);border-radius:99px;background:var(--glass);color:var(--ink);font-weight:600;font-size:.82rem}
+@media(max-width:640px){.avl{margin-top:12px;gap:6px}.avl b{padding:4px 10px}}
