@@ -117,21 +117,21 @@
   var api = {
     cloudState: function () { return JSON.stringify(S); },
 
+    /* Safari only opens the sign-in window if it is requested inside the tap itself, so the Firebase files must be ready BEFORE the tap.
+       When they are ready the window is requested right here, with nothing asynchronous in between. */
     cloudGoogle: function () {
-      init().then(function () {
-        var p = new fb.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' });
-        return auth.signInWithPopup(p);
-      }).then(function (r) {
+      if (!(auth && fb)) { init().then(function () { emit(ev('auth', false, 'wait')); }).catch(function (e) { emit(ev('auth', false, code(e))); }); return; }
+      var p = new fb.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' });
+      auth.signInWithPopup(p).then(function (r) {
         var u = r && r.user;
         if (!u || !u.emailVerified || !u.email) { return auth.signOut().then(function () { emit(ev('auth', false, 'unverified')); }); }
         setState(stateOf(u)); emit(ev('auth', true));
       }).catch(function (e) { emit(ev('auth', false, code(e))); });
     },
     cloudApple: function () {
-      init().then(function () {
-        var p = new fb.auth.OAuthProvider('apple.com'); p.addScope('email'); p.addScope('name');
-        return auth.signInWithPopup(p);
-      }).then(function (r) {
+      if (!(auth && fb)) { init().then(function () { emit(ev('auth', false, 'wait')); }).catch(function (e) { emit(ev('auth', false, code(e))); }); return; }
+      var p = new fb.auth.OAuthProvider('apple.com'); p.addScope('email'); p.addScope('name');
+      auth.signInWithPopup(p).then(function (r) {
         var u = r && r.user;
         if (!u || !u.email) { return auth.signOut().then(function () { emit(ev('auth', false, 'unverified')); }); }
         setState(stateOf(u)); emit(ev('auth', true));
@@ -360,9 +360,8 @@
   window.__AVWEB = true;
   if (S['in']) { /* signed in before: restore the session and check it in the background */ setTimeout(function () { init(); }, 0); }
   else {
-    /* Not signed in: fetch the sign-in files quietly once the page is idle, so tapping Continue is quick. The service worker keeps them afterwards. */
-    var warm = function () { try { [SDK + 'firebase-app-compat.js', SDK + 'firebase-auth-compat.js', SDK + 'firebase-firestore-compat.js'].forEach(function (u) { var l = document.createElement('link'); l.rel = 'prefetch'; l.as = 'script'; l.href = u; document.head.appendChild(l); }); } catch (e) {} };
-    var go = function () { (window.requestIdleCallback || function (f) { setTimeout(f, 1500); })(warm); };
+    /* Not signed in: load and start Firebase once the page is idle, so the sign-in window can open straight from the tap (Safari needs that). */
+    var go = function () { (window.requestIdleCallback || function (f) { setTimeout(f, 800); })(function () { try { init(); } catch (e) {} }, { timeout: 2500 }); };
     if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
   }
 })();
