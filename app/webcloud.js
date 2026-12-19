@@ -356,6 +356,53 @@
     }).catch(function () { });
   }
 
+  /* ---- Reminders in the browser. They show while the app is open (a tab or the installed app). A reminder that came
+     due while it was closed shows the next time it is opened. Exact-time reminders with the app closed need the Android app. ---- */
+  var RK = 'av_web_rem', FK = 'av_web_fired', rlist = [], rtimers = [];
+  function rget(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  function rset(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function rperm() { return ('Notification' in window) ? Notification.permission : 'unsupported'; }
+  function rshow(title, text, tag) {
+    var o = { body: text, icon: 'icon-192.png', badge: 'icon-192.png', tag: tag || undefined };
+    try { new Notification(title, o); return; } catch (e) {}
+    try { navigator.serviceWorker.ready.then(function (r) { r.showNotification(title, o); }); } catch (e2) {}
+  }
+  function rtick() {
+    if (rperm() !== 'granted') return;
+    var now = Date.now(), f = rget(FK) || {}, ch = false;
+    rlist.forEach(function (x) {
+      var k = x.t + '|' + x.title;
+      if (x.t <= now + 1000 && now - x.t < 12 * 3600e3 && !f[k]) { f[k] = now; ch = true; rshow(x.title, x.text, k); }
+    });
+    if (ch) { Object.keys(f).forEach(function (k) { if (now - f[k] > 3 * 86400e3) delete f[k]; }); rset(FK, f); }
+  }
+  function rsched() {
+    rtimers.forEach(clearTimeout); rtimers = [];
+    var now = Date.now();
+    rlist.forEach(function (x) { var d = x.t - now; if (d > 0 && d < 24 * 3600e3) rtimers.push(setTimeout(rtick, d + 300)); });
+  }
+  rlist = rget(RK) || [];
+  setInterval(rtick, 30000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) rtick(); });
+  window.addEventListener('load', function () { setTimeout(rtick, 1500); });
+  api.notifState = function () { var p = rperm(); return p === 'granted' ? 'granted' : p === 'denied' || p === 'unsupported' ? 'denied' : 'ask'; };
+  api.exactState = function () { return 'yes'; };
+  api.askExact = function () {};
+  api.batterySettings = function () {};
+  api.askNotif = function () {
+    if (!('Notification' in window)) { alert('This browser cannot show notifications. On an iPhone, add ARTHAVAULT to the Home Screen first (iOS 16.4 or newer).'); return; }
+    try { Notification.requestPermission().then(function () { if (window.__notif) window.__notif(); }); } catch (e) { Notification.requestPermission(function () { if (window.__notif) window.__notif(); }); }
+  };
+  api.notifSettings = function () { alert('To allow notifications: tap the lock icon next to the address, open Site settings, then set Notifications to Allow.'); };
+  api.setReminders = function (json) {
+    try { var a = JSON.parse(json); rtick(); rlist = a; rset(RK, a); rsched(); return true; } catch (e) { return false; }
+  };
+  api.notifyNow = function (title, text) { if (rperm() === 'granted') rshow(title, text); };
+  api.testIn = function (sec) {
+    if (rperm() !== 'granted') { api.askNotif(); return; }
+    setTimeout(function () { rshow('ARTHAVAULT', 'Test reminder. Your reminders work.'); }, Math.max(5, Math.min(600, sec | 0)) * 1000);
+  };
+
   window.AndroidBridge = api;
   window.__AVWEB = true;
   if (S['in']) { /* signed in before: restore the session and check it in the background */ setTimeout(function () { init(); }, 0); }

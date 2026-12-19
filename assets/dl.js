@@ -52,8 +52,8 @@
   });
 
   /* ---------- how to download (English and Nepali) ---------- */
-  var SH = { en: '<p class="note" style="margin-top:12px">Your records stay in this browser unless you sign in with Google for a cloud copy, so make a Backup in Settings often. Reminders are only in the Android app.</p>',
-             ne: '<p class="note" style="margin-top:12px">Google बाट साइन इन गरेर क्लाउड कपी नराखेसम्म रेकर्ड यही ब्राउजरमा रहन्छन्, त्यसैले Settings बाट बारम्बार Backup राख्नुहोस्। रिमाइन्डर Android एपमा मात्र छन्।</p>' };
+  var SH = { en: '<p class="note" style="margin-top:12px">Your records stay in this browser unless you sign in with Google for a cloud copy, so make a Backup in Settings often. Web reminders show while the app is open. Exact reminders with the app closed are only in the Android app.</p>',
+             ne: '<p class="note" style="margin-top:12px">Google बाट साइन इन गरेर क्लाउड कपी नराखेसम्म रेकर्ड यही ब्राउजरमा रहन्छन्, त्यसैले Settings बाट बारम्बार Backup राख्नुहोस्। वेबमा रिमाइन्डर एप खुला हुँदा आउँछ। एप बन्द हुँदा ठ्याक्कै समयमा आउने रिमाइन्डर Android एपमा मात्र छन्।</p>' };
   var HOW = {
     android: {
       en: { t: 'Android and tablets: install the APK',

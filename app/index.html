@@ -2165,7 +2165,7 @@ PX.sheets={
 function freqText(r){var e=r.every||1;if(r.freq==='custom')return 'Every '+e+' days';var u={daily:'day',weekly:'week',monthly:'month',yearly:'year'}[r.freq];if(e===1)return {daily:'Every day',weekly:'Every week',monthly:'Every month',yearly:'Every year'}[r.freq];return 'Every '+e+' '+u+'s';}
 function notifBanner(){var b=window.AndroidBridge;if(!b||!b.notifState)return '<div class="banner sm">Reminders show inside the app. Phone notifications need the Android app.</div>';
   var s='';try{s=String(b.notifState());}catch(e){}
-  if(s==='granted')return '<div class="banner sm">'+ic('bell',16)+' Phone reminders are on. You get a notification the day before (or as you set) at '+esc((st.prefs.remindTime)||'09:00')+'.</div>';
+  if(s==='granted')return '<div class="banner sm">'+ic('bell',16)+' Reminders are on while this app is open. You get a notification the day before (or as you set) at '+esc((st.prefs.remindTime)||'09:00')+'.</div>';
   if(s==='denied'||s==='ask')return '<div class="card row between"><span class="grow sm">Allow notifications to get payment reminders on your phone.</span><button class="btn small" data-a="notifask">Allow</button></div>';
   return '';}
 PX.recurView=function(){
@@ -3655,13 +3655,14 @@ PX.buildReminders=function(now){var out=[],hm=rmTime(),ne=lang()==='ne';
 PX.syncReminders=function(){try{var b=window.AndroidBridge;if(!b||!b.setReminders)return;b.setReminders(JSON.stringify(PX.buildReminders(Date.now())));}catch(e){}};
 window.__notif=function(){PX.syncReminders();render();};
 PX.remindCard=function(){var b=window.AndroidBridge;if(!b||!b.notifState)return '';var s='',ex='';try{s=String(b.notifState());ex=String(b.exactState());}catch(e){}
-  var p=st.prefs,tm=p.remindTime||'09:00',h='<div class="card stack"><h2>Reminders</h2><div class="muted" style="font-size:13px">Reminders come at the time you choose, even when the app is closed and the phone is offline.</div>'+
+  var p=st.prefs,tm=p.remindTime||'09:00',h='<div class="card stack"><h2>Reminders</h2><div class="muted" style="font-size:13px">Reminders come at the time you choose while this app is open in your browser. If it was closed, a missed reminder shows the next time you open it. For exact reminders with the app closed, use the Android app.</div>'+
    '<div class="field"><label class="label" for="rm_time">Reminder time</label><input id="rm_time" type="time" value="'+esc(tm)+'"></div><button class="btn small" data-a="rm_save">Save time</button>'+
    '<div class="row between"><div><div style="font-weight:500">Daily reminder</div><div class="muted" style="font-size:13px">'+(p.dailyOn?'On':'Off')+'</div></div><button class="btn small'+(p.dailyOn?' sec':'')+'" data-a="rm_daily">'+(p.dailyOn?'Turn off':'Turn on')+'</button></div>';
   if(s!=='granted')h+='<div class="banner">Notifications are off for ARTHAVAULT. Allow them to get reminders.</div><button class="btn small" data-a="notifask">Allow notifications</button><button class="btn small sec" data-a="rm_ns">Open notification settings</button>';
-  if(ex==='no')h+='<div class="banner">Exact timing is off, so a reminder can come a few minutes late.</div><button class="btn small sec" data-a="rm_exact">Allow exact timing</button>';
-  return h+'<button class="btn small sec" data-a="rm_test">Send a test in 1 minute</button><button class="btn small sec" data-a="rm_batt">Battery settings</button>'+
-   '<div class="muted" style="font-size:12px">If reminders stop on your phone, allow ARTHAVAULT to run in the background or auto-start in the phone settings (Infinix, Xiaomi, Oppo and others often block it). A reminder is set for events known when you last opened the app, so open the app now and then.</div></div>';};
+  var bt='';try{if(b.batteryState)bt=String(b.batteryState());}catch(e){}
+  if(bt==='no')h+='<div class="banner">Allow ARTHAVAULT to run in the background, so reminders come on time even when your phone is idle.</div><button class="btn small" data-a="rm_batt">Allow background running</button>';
+  return h+'<button class="btn small sec" data-a="rm_test">Send a test in 1 minute</button>'+
+   '<div class="muted" style="font-size:12px">Reminders need notifications allowed for this site. On an iPhone, add the app to the Home Screen first (iOS 16.4 or newer). They are set from the events known when you last opened the app.</div></div>';};
 /* ---- live config: a small public file the developer can edit (offers, notices, prices). It can never grant Pro. ---- */
 var RC={cfg:null,at:0,busy:false,url:'https://arthavault.github.io/app-config.json'};
 function rcClean(j){if(!j||typeof j!=='object'||j.v!==1)return null;var o={offers:[],notice:null,prices:null};
@@ -3705,7 +3706,7 @@ function proOfferCard(){var o=rcOffer();if(!o)return '';var end=new Date(+o.end.
    case 'rm_exact':try{b.askExact();}catch(e){}return true;
    case 'rm_ns':try{b.notifSettings();}catch(e){}return true;
    case 'rm_batt':try{b.batterySettings();}catch(e){}return true;
-   case 'rm_test':try{b.testIn(60);toast('Test reminder in 1 minute. You can close the app.');}catch(e){}return true;
+   case 'rm_test':try{b.testIn(60);toast('Test reminder in 1 minute. Keep this page open.');}catch(e){}return true;
    case 'rc_x':{var n=RC.cfg&&RC.cfg.notice;ui.rcx=true;try{if(n)localStorage.setItem('av_rcn_'+n.id,'1');}catch(e){}render();return true;}
    case 'au_merge':PX.doMerge();return true;
    case 'au_unmerge':PX.undoMerge(v);return true;
