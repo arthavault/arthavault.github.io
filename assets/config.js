@@ -1,10 +1,10 @@
 /* ARTHAVAULT website configuration (edit this file only; no other code changes are needed). */
 window.ARTHAVAULT_SITE = {
   siteName: "ARTHAVAULT",
-  siteUrl: "https://arthavault.github.io/",
+  siteUrl: "https://arthavault.sachin.info.np/",
   /* Hostnames where this site is the official one. If the page is opened on any other host
      (for example a copy or mirror) a warning banner is shown. Add your custom domain here. */
-  officialHosts: ["arthavault.github.io", "localhost", "127.0.0.1"],
+  officialHosts: ["arthavault.sachin.info.np", "arthavault.github.io", "localhost", "127.0.0.1"],
   /* The Download button normally uses the latest entry of versions.json.
      To force a different official APK link, put it here (leave "" to use versions.json). */
   apkUrlOverride: "",
