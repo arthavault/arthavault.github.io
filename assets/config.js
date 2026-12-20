@@ -11,8 +11,10 @@ window.ARTHAVAULT_SITE = {
   versionsUrl: "versions.json",
   downloadPage: "download.html",
   contactEmail: "contact.arthavault@gmail.com",
+  whatsapp: "9779769220657",
+  personalSite: "https://sachin.info.np/",
   social: {
-    facebook: "https://www.facebook.com/share/18uKvpxSYs/",
+    facebook: "https://www.facebook.com/share/19Ej8QaRpE/",
     instagram: "https://www.instagram.com/arthavaultapp?obrf=MzZlbmM0NDNmdGJ3",
     tiktok: "https://www.tiktok.com/@arthavault?_r=1&_t=ZS-9BOHJL34FTY"
   }

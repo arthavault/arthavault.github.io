@@ -1,6 +1,6 @@
 # ARTHAVAULT Website v2.1 (matches app v2.7.0)
 
-Static website (HTML/CSS/JS). No backend, no paid APIs. Hosted free on GitHub Pages: https://arthavault.sachin.info.np/
+Static website (HTML/CSS/JS). No backend, no paid APIs. Hosted free on GitHub Pages: https://arthavault.github.io/
 
 ## Files
 - `index.html` – main page (hero, about, features, gallery, why, how it works, FAQ, developer, feedback, reviews, legal, download)
