@@ -125,7 +125,7 @@
       auth.signInWithPopup(p).then(function (r) {
         var u = r && r.user;
         if (!u || !u.emailVerified || !u.email) { return auth.signOut().then(function () { emit(ev('auth', false, 'unverified')); }); }
-        setState(stateOf(u)); emit(ev('auth', true));
+        setState(stateOf(u)); baseProfile(u); emit(ev('auth', true));
       }).catch(function (e) { emit(ev('auth', false, code(e))); });
     },
     cloudApple: function () {
@@ -134,7 +134,7 @@
       auth.signInWithPopup(p).then(function (r) {
         var u = r && r.user;
         if (!u || !u.email) { return auth.signOut().then(function () { emit(ev('auth', false, 'unverified')); }); }
-        setState(stateOf(u)); emit(ev('auth', true));
+        setState(stateOf(u)); baseProfile(u); emit(ev('auth', true));
       }).catch(function (e) { emit(ev('auth', false, code(e))); });
     },
     cloudReload: function () { run('auth', function () { var u = auth.currentUser; if (!u) return; return u.reload().then(function () { setState(stateOf(u)); emit(ev('auth', true)); }); }); },
@@ -343,6 +343,14 @@
         .then(function () { if (window.__net) window.__net(JSON.stringify(o)); });
     }
   };
+  /* Written right at sign-in so the admin list sees every account even if the page's own profile call never runs. */
+  function baseProfile(u) {
+    try {
+      var m = { updatedAt: Date.now() }, em = u.email || '';
+      if (em && em.slice(-('@' + DOMAIN).length) !== '@' + DOMAIN) m.email = em; else if (em) m.username = em.split('@')[0];
+      col('profiles/' + u.uid).set(m, { merge: true }).catch(function () { });
+    } catch (e) { }
+  }
   function saveProfile(notify, ver, login) {
     /* quiet on purpose, like the Android app: a failed profile save must not show an error */
     init().then(function () {
