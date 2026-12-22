@@ -115,8 +115,44 @@
     return { id: d.id, uid: x.uid || '', email: x.email || '', method: x.method || '', plan: x.plan || '', amount: x.amount || 0, txn: x.txn || '', status: x.status || 'pending', createdAt: x.createdAt || 0, decidedAt: x.decidedAt || 0 };
   }
 
-  /* An iPhone Home Screen app cannot receive the Google sign-in window result, so say so instead of waiting forever. */
+  /* An iPhone Home Screen app cannot receive the result of a Google sign-in pop-up window. There the whole page goes to Google and comes back
+     to /app/ with a signed id_token in the address; that token is then given to Firebase. The Web client below must list
+     https://arthavault.sachin.info.np/app/ as an authorized redirect URI in Google Cloud. */
   function iosHome() { return window.navigator.standalone === true; }
+  var GCID = '1042110364444-4vkqagg6n9h6ppa4uskrjt5t1ug6obk3.apps.googleusercontent.com';
+  function rnd() { var a = new Uint8Array(16); crypto.getRandomValues(a); return Array.prototype.map.call(a, function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }
+  function startRedirect() {
+    var st = rnd(), nn = rnd();
+    lsSet('av_oauth', JSON.stringify({ s: st, n: nn, t: Date.now() }));
+    location.href = 'https://accounts.google.com/o/oauth2/v2/auth?client_id=' + GCID + '&redirect_uri=' + encodeURIComponent(location.origin + '/app/') +
+      '&response_type=id_token&scope=' + encodeURIComponent('openid email profile') + '&nonce=' + nn + '&state=' + st + '&prompt=select_account';
+  }
+  var RET = null;
+  try {
+    var hh = location.hash || '';
+    if (hh.indexOf('id_token=') >= 0 || hh.indexOf('error=') >= 0) {
+      RET = {}; hh.replace(/^#/, '').split('&').forEach(function (kv) { var i = kv.indexOf('='); if (i > 0) RET[decodeURIComponent(kv.slice(0, i))] = decodeURIComponent(kv.slice(i + 1)); });
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+  } catch (e) { }
+  function finishRedirect() {
+    if (!RET) return;
+    var R = RET; RET = null;
+    var saved = null; try { saved = JSON.parse(lsGet('av_oauth') || 'null'); } catch (e) { } lsSet('av_oauth', '');
+    function bad(c) { emit(ev('auth', false, c || 'unknown')); }
+    if (R.error) { bad(R.error === 'access_denied' ? 'cancelled' : 'unknown'); return; }
+    if (!R.id_token || !saved || saved.s !== R.state) { bad('unknown'); return; }
+    try { var pl = JSON.parse(atob(R.id_token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))); if (pl.nonce !== saved.n) { bad('unknown'); return; } } catch (e) { bad('unknown'); return; }
+    try { if (window.AU) window.AU.busy = true; } catch (e) { }
+    init().then(function () {
+      return auth.signInWithCredential(fb.auth.GoogleAuthProvider.credential(R.id_token));
+    }).then(function (r) {
+      var u = r && r.user;
+      if (!u || !u.emailVerified || !u.email) { return auth.signOut().then(function () { bad('unverified'); }); }
+      setState(stateOf(u)); baseProfile(u); emit(ev('auth', true));
+    }).catch(function (e) { emit(ev('auth', false, code(e))); });
+  }
+  if (document.readyState === 'complete') setTimeout(finishRedirect, 500); else window.addEventListener('load', function () { setTimeout(finishRedirect, 500); });
   function popupWith(p) {
     return Promise.race([auth.signInWithPopup(p), new Promise(function (_, rej) { setTimeout(function () { rej({ code: 'x/timeout', message: 'timeout' }); }, 90000); })]);
   }
@@ -127,7 +163,7 @@
     /* Safari only opens the sign-in window if it is requested inside the tap itself, so the Firebase files must be ready BEFORE the tap.
        When they are ready the window is requested right here, with nothing asynchronous in between. */
     cloudGoogle: function () {
-      if (iosHome()) { emit(ev('auth', false, 'homescreen')); return; }
+      if (iosHome()) { startRedirect(); return; }
       if (!(auth && fb)) { init().then(function () { emit(ev('auth', false, 'wait')); }).catch(function (e) { emit(ev('auth', false, code(e))); }); return; }
       var p = new fb.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' });
       popupWith(p).then(function (r) {
