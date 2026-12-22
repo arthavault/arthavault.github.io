@@ -26,6 +26,7 @@
     c = String(c);
     if (/popup-closed|cancelled-popup|user-cancelled|redirect-cancelled/.test(c)) return 'cancelled';
     if (/popup-blocked/.test(c)) return 'popup';
+    if (/timeout/.test(c)) return 'timeout';
     if (/unauthorized-domain|operation-not-allowed|invalid-api-key|api-key-not-valid|app-not-authorized/.test(c)) return 'domain';
     if (/requires-recent-login/.test(c)) return 'recent';
     if (/weak-password/.test(c)) return 'weak';
@@ -114,24 +115,32 @@
     return { id: d.id, uid: x.uid || '', email: x.email || '', method: x.method || '', plan: x.plan || '', amount: x.amount || 0, txn: x.txn || '', status: x.status || 'pending', createdAt: x.createdAt || 0, decidedAt: x.decidedAt || 0 };
   }
 
+  /* An iPhone Home Screen app cannot receive the Google sign-in window result, so say so instead of waiting forever. */
+  function iosHome() { return window.navigator.standalone === true; }
+  function popupWith(p) {
+    return Promise.race([auth.signInWithPopup(p), new Promise(function (_, rej) { setTimeout(function () { rej({ code: 'x/timeout', message: 'timeout' }); }, 90000); })]);
+  }
+
   var api = {
     cloudState: function () { return JSON.stringify(S); },
 
     /* Safari only opens the sign-in window if it is requested inside the tap itself, so the Firebase files must be ready BEFORE the tap.
        When they are ready the window is requested right here, with nothing asynchronous in between. */
     cloudGoogle: function () {
+      if (iosHome()) { emit(ev('auth', false, 'homescreen')); return; }
       if (!(auth && fb)) { init().then(function () { emit(ev('auth', false, 'wait')); }).catch(function (e) { emit(ev('auth', false, code(e))); }); return; }
       var p = new fb.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' });
-      auth.signInWithPopup(p).then(function (r) {
+      popupWith(p).then(function (r) {
         var u = r && r.user;
         if (!u || !u.emailVerified || !u.email) { return auth.signOut().then(function () { emit(ev('auth', false, 'unverified')); }); }
         setState(stateOf(u)); baseProfile(u); emit(ev('auth', true));
       }).catch(function (e) { emit(ev('auth', false, code(e))); });
     },
     cloudApple: function () {
+      if (iosHome()) { emit(ev('auth', false, 'homescreen')); return; }
       if (!(auth && fb)) { init().then(function () { emit(ev('auth', false, 'wait')); }).catch(function (e) { emit(ev('auth', false, code(e))); }); return; }
       var p = new fb.auth.OAuthProvider('apple.com'); p.addScope('email'); p.addScope('name');
-      auth.signInWithPopup(p).then(function (r) {
+      popupWith(p).then(function (r) {
         var u = r && r.user;
         if (!u || !u.email) { return auth.signOut().then(function () { emit(ev('auth', false, 'unverified')); }); }
         setState(stateOf(u)); baseProfile(u); emit(ev('auth', true));
