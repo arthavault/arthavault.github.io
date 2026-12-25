@@ -39,9 +39,10 @@ if('IntersectionObserver' in window){
 }else $$('.sec .h2').forEach(function(h){h.classList.add('in')});
 /* coins rising in the hero */
 var hero=D.querySelector('.hero2');
-if(hero){
+var lite=false;try{lite=matchMedia('(hover: none)').matches||matchMedia('(max-width: 820px)').matches||(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4}catch(e){}
+if(hero&&!lite){
   var box=D.createElement('div');box.className='coins';box.setAttribute('aria-hidden','true');
-  var n=matchMedia('(max-width:640px)').matches?7:12,h='';
+  var n=6,h='';
   for(var i=0;i<n;i++){
     var s=16+Math.round(((i*37)%22)),x=(6+((i*83)%88)),t=11+((i*5)%9),dl=-((i*2.3)%t),dx=(((i*29)%60)-30);
     h+='<span class="coin" style="--s:'+s+'px;--x:'+x+'%;--t:'+t+'s;--dl:'+dl.toFixed(1)+'s;--dx:'+dx+'px">₨</span>';
