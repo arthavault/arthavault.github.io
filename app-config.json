@@ -48,11 +48,11 @@
   "businessPro": {
     "enforce": true,
     "prices": {
-      "month": 199,
-      "m3": 499,
+      "month": 149,
+      "m3": 449,
       "m6": 899,
-      "year": 1599,
-      "life": 2999
+      "year": 1499,
+      "life": 2499
     }
   }
 }
